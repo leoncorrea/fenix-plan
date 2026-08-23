@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FenixPlan - Potes de Dinheiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-active { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-active { border-left: 4px solid #818cf8; font-weight: 600; }
+        .glass-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
+        .drag-over { border: 2px dashed #4f46e5 !important; background-color: #eef2ff !important; transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+
+    <!-- Sidebar Unificada -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col transition-all shrink-0">
+        <div class="px-6 py-6 flex items-center gap-3 border-b border-slate-800 mb-6">
+            <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center text-white font-bold shadow-lg">F</div>
+            <span class="text-xl font-bold text-white tracking-tight">FenixPlan</span>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="dashboard_FenixPlan.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">📊</span> Visão Geral
+            </a>
+            <a href="prototipo_simulador.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🏖️</span> Simulador de Reserva
+            </a>
+            <a href="prototipo_drag_drop.html" class="sidebar-link sidebar-active flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🍯</span> Potes de Dinheiro
+            </a>
+            <a href="planejamento_FenixPlan.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🎯</span> Metas e Insights
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-800">
+            <a href="login.html" class="flex items-center gap-2 text-sm font-medium hover:text-white transition">
+                <span>🚪</span> Sair da conta
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <header class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center shrink-0 z-10 shadow-sm">
+            <h2 class="font-bold text-slate-800 text-xl">Organização</h2>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3 cursor-pointer">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-bold text-slate-800 leading-tight">Aria R.</p>
+                        <p class="text-xs text-slate-500">Freelancer</p>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Aria+R&background=4f46e5&color=fff" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-indigo-100">
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-8 flex flex-col items-center justify-center bg-slate-50">
+            
+            <div class="max-w-4xl w-full">
+                <div class="mb-10 text-center">
+                    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">O Pote de Dinheiro 🍯</h1>
+                    <p class="text-slate-500 mt-2">Arraste o valor recebido para realizar a distribuição automática entre suas contas.</p>
+                </div>
+        
+                <!-- Incoming Money Area -->
+                <div class="glass-card rounded-3xl p-8 mb-12 border-2 border-dashed border-slate-300 text-center flex flex-col items-center bg-white/50">
+                    <h2 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Saque Recebido do Dashboard</h2>
+                    
+                    <div id="money-item" draggable="true" data-valor="0" class="bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold py-4 px-10 rounded-2xl cursor-grab active:cursor-grabbing shadow-lg shadow-emerald-100 hover:-translate-y-1 transition-transform flex items-center gap-4 group">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">💰</span>
+                        <span class="text-lg">Pró-labore / Saque</span>
+                        <span id="valor-projeto-badge" class="bg-emerald-500 text-white px-3 py-1 rounded-lg text-lg ml-2">Carregando...</span>
+                    </div>
+                    
+                    <p class="text-sm text-slate-400 mt-6" id="instruction-text">Segure e arraste o bloco verde acima para qualquer pote abaixo.</p>
+                </div>
+        
+                <!-- Buckets / Potes Area -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <div class="dropzone glass-card rounded-3xl p-8 border-2 border-transparent transition-all duration-300 flex flex-col h-48 justify-center text-center" data-bucket="empresa">
+                        <div class="text-4xl mb-3">🏢</div>
+                        <h3 class="font-bold text-slate-800 text-lg">Caixa da Empresa</h3>
+                        <p class="text-xs text-slate-500 mt-1">Custos operacionais</p>
+                        <p class="text-2xl font-extrabold text-slate-800 mt-3 total-value" id="val-empresa">R$ 0,00</p>
+                    </div>
+        
+                    <div class="dropzone glass-card rounded-3xl p-8 border-2 border-transparent transition-all duration-300 flex flex-col h-48 justify-center text-center relative overflow-hidden" data-bucket="reserva">
+                        <div class="absolute inset-0 bg-indigo-50 opacity-50"></div>
+                        <div class="relative z-10">
+                            <div class="text-4xl mb-3">🏖️</div>
+                            <h3 class="font-bold text-indigo-900 text-lg">Fundo Tranquilidade</h3>
+                            <p class="text-xs text-indigo-500 mt-1">Sua reserva de emergência</p>
+                            <p class="text-2xl font-extrabold text-indigo-600 mt-3 total-value" id="val-reserva">R$ 0,00</p>
+                        </div>
+                    </div>
+        
+                    <div class="dropzone glass-card rounded-3xl p-8 border-2 border-transparent transition-all duration-300 flex flex-col h-48 justify-center text-center" data-bucket="pessoal">
+                        <div class="text-4xl mb-3">👤</div>
+                        <h3 class="font-bold text-slate-800 text-lg">Bolso Pessoal</h3>
+                        <p class="text-xs text-slate-500 mt-1">Seu dinheiro livre</p>
+                        <p class="text-2xl font-extrabold text-emerald-600 mt-3 total-value" id="val-pessoal">R$ 0,00</p>
+                    </div>
+        
+                </div>
+        
+                <!-- Success Message -->
+                <div id="success-msg" class="hidden mt-10 bg-indigo-600 text-white p-6 rounded-2xl text-center shadow-xl shadow-indigo-200">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- SYNC STATE (POTES) --
+            const loadState = () => ({
+                receita: parseFloat(localStorage.getItem('lf_receita')) || 2500,
+                empresa: parseFloat(localStorage.getItem('lf_empresa')) || 1750,
+                pessoal: parseFloat(localStorage.getItem('lf_pessoal')) || 750,
+                reserva: parseFloat(localStorage.getItem('lf_reserva')) || 0
+            });
+            const saveState = (s) => Object.keys(s).forEach(k => localStorage.setItem('lf_'+k, s[k]));
+
+            let state = loadState();
+
+            // 1. Atualiza os saldos VISUAIS baseados no Dashboard
+            document.getElementById('val-empresa').innerText = `R$ ${state.empresa.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('val-pessoal').innerText = `R$ ${state.pessoal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('val-reserva').innerText = `R$ ${state.reserva.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+
+            // 2. Prepara o bloco verde (Projeto) com o valor TOTAL da receita do mês
+            const itemArrastavel = document.getElementById('money-item');
+            itemArrastavel.dataset.valor = state.receita; 
+            document.getElementById('valor-projeto-badge').innerText = `R$ ${state.receita.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+
+            // 3. Lógica Drag & Drop
+            const dropzones = document.querySelectorAll('.dropzone');
+
+            itemArrastavel.addEventListener('dragstart', () => setTimeout(() => itemArrastavel.classList.add('opacity-40'), 0));
+            itemArrastavel.addEventListener('dragend', () => itemArrastavel.classList.remove('opacity-40'));
+
+            dropzones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+                zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    
+                    itemArrastavel.style.display = 'none';
+                    document.getElementById('instruction-text').style.display = 'none';
+                    
+                    const valorTotal = state.receita; // O valor vindo do dashboard
+                    
+                    // Sistema Divide o bolo (Regra: 10% Reserva, 50% Empresa, 40% Pessoal)
+                    state.reserva = valorTotal * 0.10;
+                    state.empresa = valorTotal * 0.50;
+                    state.pessoal = valorTotal * 0.40;
+                    
+                    saveState(state); // SALVA O ESTADO GLOBALMENTE!
+
+                    // Atualiza a tela de Potes
+                    document.getElementById('val-reserva').innerText = `R$ ${state.reserva.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                    document.getElementById('val-empresa').innerText = `R$ ${state.empresa.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                    document.getElementById('val-pessoal').innerText = `R$ ${state.pessoal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+
+                    // Exibe mensagem
+                    const msgBox = document.getElementById('success-msg');
+                    msgBox.innerHTML = `
+                        <p class="text-lg">🎉 <strong>Sincronizado perfeitamente!</strong> O sistema distribuiu e salvou os dados:</p>
+                        <p class="mt-2 text-indigo-200">Se você clicar em "Visão Geral" e voltar para o Dashboard agora, os valores das suas contas (Empresa: R$ ${state.empresa.toLocaleString('pt-BR')} e Bolso: R$ ${state.pessoal.toLocaleString('pt-BR')}) estarão idênticos lá também!</p>
+                    `;
+                    msgBox.classList.remove('hidden');
+                    msgBox.classList.add('animate-bounce');
+                    setTimeout(() => msgBox.classList.remove('animate-bounce'), 1000);
+                    
+                    document.querySelectorAll('.dropzone').forEach(d => {
+                        d.classList.add('border-slate-100', 'shadow-md');
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

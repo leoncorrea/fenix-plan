@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FenixPlan - Dashboard Principal</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
+        .sidebar-link { transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-active { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-active { border-left: 4px solid #818cf8; font-weight: 600; }
+        input:checked ~ .dot { transform: translateX(100%); background-color: white; }
+        input:checked ~ .block-bg { background-color: #ef4444; }
+    </style>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+
+    <!-- Sidebar Unificada -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col transition-all shrink-0">
+        <div class="px-6 py-6 flex items-center gap-3 border-b border-slate-800 mb-6">
+            <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center text-white font-bold shadow-lg">F</div>
+            <span class="text-xl font-bold text-white tracking-tight">FenixPlan</span>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="dashboard_FenixPlan.html" class="sidebar-link sidebar-active flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">📊</span> Visão Geral
+            </a>
+            <a href="prototipo_simulador.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🏖️</span> Simulador de Reserva
+            </a>
+            <a href="prototipo_drag_drop.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🍯</span> Potes de Dinheiro
+            </a>
+            <a href="planejamento_FenixPlan.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🎯</span> Metas e Insights
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-800">
+            <a href="login.html" class="flex items-center gap-2 text-sm font-medium hover:text-white transition">
+                <span>🚪</span> Sair da conta
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <div id="survival-banner" class="hidden bg-rose-500 text-white text-center py-2 text-sm font-bold shadow-md">
+            ⚠️ MODO SOBREVIVÊNCIA ATIVADO: Foco total em fluxo de caixa. Evite gastos não essenciais!
+        </div>
+
+        <header class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center shrink-0 z-10 shadow-sm">
+            <h2 class="font-bold text-slate-800 text-xl">Dashboard</h2>
+            <div class="flex items-center gap-6">
+                <label class="flex items-center cursor-pointer gap-3 bg-slate-50 px-4 py-2 rounded-full border border-slate-200 hover:bg-slate-100 transition">
+                    <span class="text-sm font-medium text-slate-600">Modo Sobrevivência: <span id="modo-texto" class="text-emerald-500 font-bold ml-1">Desativado</span></span>
+                    <div class="relative">
+                        <input type="checkbox" id="modo-toggle" class="sr-only">
+                        <div class="block-bg block bg-slate-300 w-10 h-6 rounded-full transition-colors duration-300"></div>
+                        <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition transform duration-300 shadow-sm"></div>
+                    </div>
+                </label>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div class="flex items-center gap-3 cursor-pointer">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-bold text-slate-800 leading-tight">Aria R.</p>
+                        <p class="text-xs text-slate-500">Freelancer</p>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Aria+R&background=4f46e5&color=fff" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-indigo-100 shadow-sm">
+                </div>
+            </div>
+        </header>
+
+        <main id="app-main" class="flex-1 overflow-y-auto p-8 transition-colors duration-500 bg-slate-50">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-3 gap-8">
+                
+                <div class="xl:col-span-2 space-y-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Bem-vinda de volta! 👋</h1>
+                        <p class="text-slate-500 mt-1">Aqui está o panorama financeiro do seu negócio neste mês.</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800">Previsão vs. Contas</h2>
+                                <p class="text-sm text-slate-500">Histórico dos últimos 6 meses</p>
+                            </div>
+                            <span class="px-4 py-1.5 bg-emerald-100 text-emerald-700 text-sm font-bold rounded-full border border-emerald-200">No azul</span>
+                        </div>
+                        <div class="relative w-full h-72">
+                            <canvas id="rendaChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-3xl p-6 flex gap-5 items-start shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm shrink-0 mt-1">💡</div>
+                        <div class="w-full">
+                            <h3 class="text-indigo-900 font-bold text-lg mb-1">Análise de Desempenho Sazonal</h3>
+                            <p class="text-sm text-indigo-800 leading-relaxed mb-4">
+                                Analisando seu histórico, notamos que o mês de <strong>Dezembro costuma ter uma queda de 30% nos seus serviços</strong>. 
+                                Atualize sua meta e ganhos reais para sincronizar todo o ecossistema FenixPlan.
+                            </p>
+                            <div id="meta-container">
+                                <button id="btn-ajustar-meta" class="text-sm bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-indigo-700 transition-all duration-300 shadow-md shadow-indigo-200">Atualizar Dados do Mês</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="glass-card rounded-3xl p-8 bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white border-none shadow-xl shadow-indigo-900/20 relative overflow-hidden transition-all duration-500" id="card-termometro">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                        <h2 class="text-sm font-semibold opacity-80 uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <span>🔥</span> Termômetro do Mês
+                        </h2>
+                        <div class="text-5xl font-extrabold mb-6 tracking-tighter" id="valor-faltante">R$ 0 <span class="text-xl font-medium opacity-80 tracking-normal">faltam</span></div>
+                        
+                        <div class="w-full bg-black/20 rounded-full h-3 mb-4 backdrop-blur-sm p-0.5">
+                            <div id="barra-termometro" class="bg-emerald-400 h-2 rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(52,211,153,0.8)]" style="width: 0%"></div>
+                        </div>
+                        <p id="texto-termometro" class="text-sm opacity-90 leading-relaxed font-light transition-all">Sincronizando dados...</p>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-8 transition-all duration-500" id="card-contas">
+                        <h2 class="text-xl font-bold text-slate-800 mb-6">Separação de Contas</h2>
+                        
+                        <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl mb-2 hover:border-slate-300 transition cursor-default">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl border border-slate-100">🏢</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Caixa da Empresa</p>
+                                    <p class="text-xs text-slate-500 font-medium mt-1" id="saldo-empresa">Disponível: R$ 0,00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center text-slate-300 my-2 text-xl">⬇️</div>
+                        
+                        <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between hover:border-emerald-300 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl border border-emerald-100">👤</div>
+                                <div>
+                                    <p class="text-sm font-bold text-emerald-900">Seu Bolso</p>
+                                    <p class="text-xs text-emerald-700 font-medium mt-1" id="saldo-pessoal">Pró-labore: R$ 0,00</p>
+                                </div>
+                            </div>
+                            <button id="btn-sacar" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold transition shadow-sm">Sacar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- ESTADO GLOBAL (Sincronização entre páginas) ---
+            const loadState = () => ({
+                receita: parseFloat(localStorage.getItem('lf_receita')) || 2500,
+                meta: parseFloat(localStorage.getItem('lf_meta')) || 60000,
+                empresa: parseFloat(localStorage.getItem('lf_empresa')) || 1750,
+                pessoal: parseFloat(localStorage.getItem('lf_pessoal')) || 750
+            });
+            const saveState = (s) => Object.keys(s).forEach(k => localStorage.setItem('lf_'+k, s[k]));
+            
+            let state = loadState();
+
+            // Sincroniza a UI inicial com o LocalStorage
+            const initUI = () => {
+                const faltam = Math.max(state.meta - state.receita, 0);
+                let perc = Math.round((state.receita / state.meta) * 100) || 0;
+                if(perc > 100) perc = 100;
+                
+                document.getElementById('valor-faltante').innerHTML = `R$ ${faltam.toLocaleString('pt-BR', {minimumFractionDigits: 2})} <span class="text-xl font-medium opacity-80 tracking-normal">faltam</span>`;
+                document.getElementById('barra-termometro').style.width = `${perc}%`;
+                document.getElementById('texto-termometro').innerHTML = `Você já recebeu R$ ${state.receita.toLocaleString('pt-BR')} (${perc}%) da sua meta!`;
+                
+                document.getElementById('saldo-empresa').innerHTML = `Disponível: <strong>R$ ${state.empresa.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>`;
+                document.getElementById('saldo-pessoal').innerHTML = `Pró-labore: <strong>R$ ${state.pessoal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>`;
+            };
+
+            initUI(); // Chama na inicialização
+
+            // 1. Atualizar Dados
+            const btnAjustar = document.getElementById('btn-ajustar-meta');
+            const metaContainer = document.getElementById('meta-container');
+
+            if(btnAjustar) {
+                btnAjustar.addEventListener('click', function() {
+                    metaContainer.innerHTML = `
+                        <div class="bg-white p-5 rounded-2xl border border-indigo-200 shadow-md mt-4 space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Já entrou no caixa (R$)</label>
+                                <input type="number" id="input-receita-atual" value="${state.receita}" class="w-full mt-2 px-3 py-2 text-slate-800 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 font-semibold">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Sua Meta do Mês (R$)</label>
+                                <input type="number" id="input-nova-meta" value="${state.meta}" class="w-full mt-2 px-3 py-2 text-slate-800 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 font-semibold">
+                            </div>
+                            <button id="btn-salvar-meta" class="w-full bg-indigo-600 text-white px-4 py-3 rounded-xl text-sm font-bold hover:bg-indigo-700 transition-all mt-2 shadow-sm">Salvar e Sincronizar</button>
+                        </div>
+                    `;
+
+                    document.getElementById('btn-salvar-meta').addEventListener('click', function() {
+                        const r = parseFloat(document.getElementById('input-receita-atual').value) || 0;
+                        const m = parseFloat(document.getElementById('input-nova-meta').value) || 0;
+
+                        if(m >= r) {
+                            state.receita = r;
+                            state.meta = m;
+                            
+                            // Divide automaticamente 70/30 no Dashboard
+                            state.empresa = r * 0.70;
+                            state.pessoal = r * 0.30;
+                            
+                            saveState(state);
+                            initUI(); // Re-renderiza a tela
+
+                            // Reseta o botão de saque
+                            const btnS = document.getElementById('btn-sacar');
+                            if(btnS) {
+                                btnS.textContent = 'Sacar';
+                                btnS.disabled = false;
+                                btnS.classList.replace('bg-slate-500', 'bg-emerald-600');
+                            }
+                            
+                            const link = document.getElementById('aviso-link');
+                            if(link) link.remove();
+
+                            metaContainer.innerHTML = `<span class="inline-block bg-emerald-100 text-emerald-800 px-4 py-3 rounded-xl text-sm font-bold shadow-sm">✅ Sincronizado com os Potes de Dinheiro!</span>`;
+                        } else {
+                            alert('Atenção: A meta precisa ser maior ou igual ao valor faturado!');
+                        }
+                    });
+                });
+            }
+
+            // 2. Sacar
+            const btnSacar = document.getElementById('btn-sacar');
+            if(btnSacar) {
+                btnSacar.addEventListener('click', function() {
+                    if(this.disabled) return;
+                    this.textContent = 'Transferido ✅';
+                    this.classList.replace('bg-emerald-600', 'bg-slate-500');
+                    this.disabled = true;
+
+                    const cardContas = document.getElementById('card-contas');
+                    if(!document.getElementById('aviso-link')) {
+                        const aviso = document.createElement('div');
+                        aviso.id = 'aviso-link';
+                        aviso.className = "mt-6 bg-emerald-100 text-emerald-800 text-sm font-bold p-4 rounded-xl text-center shadow-md cursor-pointer hover:bg-emerald-200 transition transform hover:scale-105";
+                        aviso.innerHTML = "🔗 Dinheiro enviado! <strong>Clique aqui para organizar nos Potes</strong>.";
+                        aviso.onclick = () => window.location.href = "prototipo_drag_drop.html";
+                        cardContas.appendChild(aviso);
+                    }
+                });
+            }
+
+            // 3. Toggle Sobrevivência
+            const toggle = document.getElementById('modo-toggle');
+            if(toggle) {
+                const text = document.getElementById('modo-texto');
+                const main = document.getElementById('app-main');
+                const banner = document.getElementById('survival-banner');
+
+                toggle.addEventListener('change', function() {
+                    if(this.checked) {
+                        text.textContent = 'ATIVADO';
+                        text.classList.replace('text-emerald-500', 'text-rose-600');
+                        main.classList.replace('bg-slate-50', 'bg-rose-50');
+                        banner.classList.remove('hidden');
+                    } else {
+                        text.textContent = 'Desativado';
+                        text.classList.replace('text-rose-600', 'text-emerald-500');
+                        main.classList.replace('bg-rose-50', 'bg-slate-50');
+                        banner.classList.add('hidden');
+                    }
+                });
+            }
+
+            // 4. Chart
+            const chartCanvas = document.getElementById('rendaChart');
+            if(chartCanvas) {
+                const ctx = chartCanvas.getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'],
+                        datasets: [
+                            {
+                                label: 'Renda Variável',
+                                data: [3200, 4100, 2800, 5000, 4800, 3900],
+                                borderColor: '#4f46e5',
+                                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                                tension: 0.4,
+                                fill: true,
+                                borderWidth: 3,
+                                pointBackgroundColor: '#4f46e5',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2,
+                                pointRadius: 6
+                            }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

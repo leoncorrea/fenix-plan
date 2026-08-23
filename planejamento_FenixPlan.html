@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FenixPlan - Metas e Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-active { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-active { border-left: 4px solid #818cf8; font-weight: 600; }
+        
+        [contenteditable="true"] { 
+            outline: none; 
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            cursor: text;
+            display: inline-block;
+            padding: 0 2px;
+            margin-left: -2px; /* Compensa o padding para manter alinhamento */
+        }
+        [contenteditable="true"]:focus { 
+            border-bottom-color: #8b5cf6;
+        }
+        [contenteditable="true"]:hover:not(:focus) {
+            border-bottom-color: rgba(139, 92, 246, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+
+    <!-- Sidebar Unificada -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col transition-all shrink-0">
+        <div class="px-6 py-6 flex items-center gap-3 border-b border-slate-800 mb-6">
+            <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center text-white font-bold shadow-lg">F</div>
+            <span class="text-xl font-bold text-white tracking-tight">FenixPlan</span>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="dashboard_FenixPlan.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">📊</span> Visão Geral
+            </a>
+            <a href="prototipo_simulador.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🏖️</span> Simulador de Reserva
+            </a>
+            <a href="prototipo_drag_drop.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🍯</span> Potes de Dinheiro
+            </a>
+            <a href="planejamento_FenixPlan.html" class="sidebar-link sidebar-active flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🎯</span> Metas e Insights
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-800">
+            <a href="login.html" class="flex items-center gap-2 text-sm font-medium hover:text-white transition">
+                <span>🚪</span> Sair da conta
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden bg-[#dbdce4]">
+        
+        <!-- Header -->
+        <header class="bg-white/60 backdrop-blur-md border-b border-slate-200/50 px-8 py-4 flex justify-between items-center shrink-0 z-10 shadow-sm">
+            <h2 class="font-bold text-slate-800 text-xl">Planejamento de Metas</h2>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3 cursor-pointer">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-bold text-slate-800 leading-tight">Aria R.</p>
+                        <p class="text-xs text-slate-500">Freelancer</p>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Aria+R&background=4f46e5&color=fff" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-indigo-100">
+                </div>
+            </div>
+        </header>
+
+        <!-- Area Scrollável -->
+        <main class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-6xl mx-auto">
+                
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Seu Plano de Ação</h1>
+                    <p class="text-slate-500 mt-1">Simulação interativa com base no seu perfil financeiro.</p>
+                </div>
+
+                <!-- TOP ROW -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    
+                    <!-- Custo da Meta -->
+                    <div class="bg-[#ebecee] rounded-2xl p-7 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-center gap-2 text-indigo-900/60 text-xs font-bold uppercase tracking-wider mb-2">
+                            <span>🎯</span> CUSTO DA META
+                        </div>
+                        <div>
+                            <div class="text-[32px] font-extrabold text-slate-800 mb-1 tracking-tight" contenteditable="true" id="val-meta">R$ 15.000,00</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-slate-500 font-medium" contenteditable="true" id="desc-meta">Viagem</div>
+                        </div>
+                    </div>
+
+                    <!-- Prazo -->
+                    <div class="bg-[#ebecee] rounded-2xl p-7 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-center gap-2 text-indigo-900/60 text-xs font-bold uppercase tracking-wider mb-2">
+                            <span>📅</span> PRAZO
+                        </div>
+                        <div class="text-[32px] font-extrabold text-slate-800 mb-1 tracking-tight"><span contenteditable="true" id="val-prazo">12</span> meses</div>
+                        <div class="text-sm text-slate-500 font-medium">Prazo para atingir a meta</div>
+                    </div>
+
+                    <!-- Economia Mensal -->
+                    <div class="bg-gradient-to-br from-[#8b5cf6] to-[#7c3aed] rounded-2xl p-7 shadow-lg shadow-purple-500/20 text-white relative">
+                        <div class="flex items-center gap-2 text-purple-200 text-xs font-bold uppercase tracking-wider mb-2">
+                            <span>🐷</span> ECONOMIA MENSAL
+                        </div>
+                        <div class="text-[32px] font-extrabold mb-1 tracking-tight" id="val-economia">R$ 1.250,00</div>
+                        <div class="text-sm text-purple-200 font-medium">Economia mensal necessária</div>
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM ROW -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Painel de Insights -->
+                    <div class="lg:col-span-2 bg-white border border-slate-200/60 rounded-2xl p-8 shadow-sm relative flex flex-col min-h-[350px] overflow-hidden bg-gradient-to-br from-white to-slate-50">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-slate-800 font-bold flex items-center gap-2">
+                                <span class="text-indigo-500">✨</span> Inteligência Financeira
+                            </h3>
+                            <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Análise em Tempo Real</span>
+                        </div>
+                        
+                        <div class="flex-1 flex flex-col justify-center relative z-10" id="insight-texto">
+                            <!-- Injetado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Cards Empilhados (Coluna Direita) -->
+                    <div class="flex flex-col gap-6">
+                        
+                        <!-- Renda Mensal -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100/50">
+                            <div class="flex items-center gap-2 text-indigo-900/60 text-xs font-bold uppercase tracking-wider mb-1">
+                                <span>📄</span> RENDA MENSAL
+                            </div>
+                            <div>
+                                <div class="text-[28px] font-bold text-slate-800 mb-0.5 tracking-tight" contenteditable="true" id="val-renda">R$ 5.000,00</div>
+                            </div>
+                            <div class="text-[13px] text-slate-400 font-medium mt-1">Renda total bruta por mês</div>
+                        </div>
+
+                        <!-- Custos Fixos de Vida -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100/50">
+                            <div class="flex items-center gap-2 text-indigo-900/60 text-xs font-bold uppercase tracking-wider mb-1">
+                                <span>💳</span> CUSTOS FIXOS DE VIDA
+                            </div>
+                            <div>
+                                <div class="text-[28px] font-bold text-slate-800 mb-0.5 tracking-tight" contenteditable="true" id="val-custos">R$ 2.000,00</div>
+                            </div>
+                            <div class="text-[13px] text-slate-400 font-medium mt-1">Gastos essenciais por mês</div>
+                        </div>
+
+                        <!-- Dívidas / Parcelas -->
+                        <div class="bg-[#ebecee] rounded-2xl p-6 shadow-sm border border-slate-200/50">
+                            <div class="flex items-center gap-2 text-indigo-900/60 text-xs font-bold uppercase tracking-wider mb-1">
+                                <span>🏛️</span> DÍVIDAS / PARCELAS
+                            </div>
+                            <div>
+                                <div class="text-[28px] font-bold text-slate-800 mb-0.5 tracking-tight" contenteditable="true" id="val-dividas">R$ 500,00</div>
+                            </div>
+                            <div class="text-[13px] text-slate-400 font-medium mt-1">Valor comprometido em parcelas</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Funções auxiliares
+        function parseCurrency(str) {
+            let num = str.replace(/[R$\s]/g, '').replace(/\./g, '').replace(',', '.');
+            return parseFloat(num) || 0;
+        }
+        function formatCurrency(val) {
+            return 'R$ ' + val.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
+        // Lógica Principal de Negócio
+        function recalcularDashboard() {
+            // Extrai valores
+            const meta = parseCurrency(document.getElementById('val-meta').innerText);
+            const prazo = parseInt(document.getElementById('val-prazo').innerText) || 1;
+            const renda = parseCurrency(document.getElementById('val-renda').innerText);
+            const custos = parseCurrency(document.getElementById('val-custos').innerText);
+            const dividas = parseCurrency(document.getElementById('val-dividas').innerText);
+            const descMeta = document.getElementById('desc-meta').innerText;
+
+            // Matemática
+            const econNecessaria = meta / prazo;
+            const sobraMensal = renda - custos - dividas;
+
+            // Atualiza Economia Mensal Necessária
+            document.getElementById('val-economia').innerText = formatCurrency(econNecessaria);
+
+            // Gera o Insight Inteligente
+            let insightHTML = "";
+            
+            if (sobraMensal >= econNecessaria) {
+                insightHTML = `
+                <div class="flex items-start gap-6 bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100/80">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 text-3xl shrink-0 shadow-sm border border-emerald-200">🚀</div>
+                    <div>
+                        <h4 class="text-emerald-800 font-extrabold text-xl mb-2 tracking-tight">Caminho Livre!</h4>
+                        <p class="text-emerald-900/80 text-[17px] leading-relaxed font-medium">Você tem uma sobra mensal de <strong>${formatCurrency(sobraMensal)}</strong>. Sua meta exige guardar apenas <strong>${formatCurrency(econNecessaria)}</strong>. O cenário é perfeito para você conquistar seu objetivo: <em>${descMeta}</em>!</p>
+                    </div>
+                </div>`;
+            } else if (sobraMensal > 0) {
+                let novoPrazo = Math.ceil(meta/sobraMensal);
+                insightHTML = `
+                <div class="flex items-start gap-6 bg-amber-50/50 p-6 rounded-2xl border border-amber-100/80">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600 text-3xl shrink-0 shadow-sm border border-amber-200">⚖️</div>
+                    <div>
+                        <h4 class="text-amber-800 font-extrabold text-xl mb-2 tracking-tight">Ajuste de Rota Sugerido</h4>
+                        <p class="text-amber-900/80 text-[17px] leading-relaxed font-medium">Sua capacidade de poupar é de <strong>${formatCurrency(sobraMensal)}</strong>, mas a meta exige <strong>${formatCurrency(econNecessaria)}</strong> mensais. Recomendamos estender o prazo para <strong>${novoPrazo} meses</strong> ou cortar custos secundários.</p>
+                    </div>
+                </div>`;
+            } else {
+                insightHTML = `
+                <div class="flex items-start gap-6 bg-rose-50/50 p-6 rounded-2xl border border-rose-100/80">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-600 text-3xl shrink-0 shadow-sm border border-rose-200">🚨</div>
+                    <div>
+                        <h4 class="text-rose-800 font-extrabold text-xl mb-2 tracking-tight">Alerta Crítico de Caixa</h4>
+                        <p class="text-rose-900/80 text-[17px] leading-relaxed font-medium">Seus custos e dívidas (<strong>${formatCurrency(custos + dividas)}</strong>) consomem toda a sua renda (<strong>${formatCurrency(renda)}</strong>). É vital renegociar suas despesas antes de projetar novos investimentos.</p>
+                    </div>
+                </div>`;
+            }
+
+            document.getElementById('insight-texto').innerHTML = insightHTML;
+        }
+
+        // Lógica Avançada de UX para Inputs Inline
+        document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+            el.addEventListener('input', recalcularDashboard);
+            
+            // Impede a quebra de linha com a tecla Enter
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    el.blur(); // Tira o foco
+                }
+            });
+
+            // Formata o valor de volta para o padrão limpo (Ex: R$ 5.000,00) ao sair do campo
+            el.addEventListener('blur', function() {
+                if (el.id === 'val-prazo') {
+                    let num = parseInt(el.innerText) || 1;
+                    el.innerText = num;
+                } else if (el.id !== 'desc-meta') {
+                    let num = parseCurrency(el.innerText);
+                    el.innerText = formatCurrency(num);
+                }
+                recalcularDashboard();
+            });
+
+            // Limpa formatação bizarra ao colar texto
+            el.addEventListener('paste', function(e) {
+                e.preventDefault();
+                let text = (e.originalEvent || e).clipboardData.getData('text/plain');
+                document.execCommand('insertText', false, text);
+            });
+        });
+
+        // Recalcula ao abrir a página
+        recalcularDashboard();
+    </script>
+</body>
+</html>

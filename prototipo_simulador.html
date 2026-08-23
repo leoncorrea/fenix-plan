@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FenixPlan - Simulador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-link { transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-active { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .sidebar-active { border-left: 4px solid #818cf8; font-weight: 600; }
+        .glass-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+
+    <!-- Sidebar Unificada -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col transition-all shrink-0">
+        <div class="px-6 py-6 flex items-center gap-3 border-b border-slate-800 mb-6">
+            <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center text-white font-bold shadow-lg">F</div>
+            <span class="text-xl font-bold text-white tracking-tight">FenixPlan</span>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="dashboard_FenixPlan.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">📊</span> Visão Geral
+            </a>
+            <a href="prototipo_simulador.html" class="sidebar-link sidebar-active flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🏖️</span> Simulador de Reserva
+            </a>
+            <a href="prototipo_drag_drop.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🍯</span> Potes de Dinheiro
+            </a>
+            <a href="planejamento_FenixPlan.html" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl">
+                <span class="text-xl">🎯</span> Metas e Insights
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-800">
+            <a href="login.html" class="flex items-center gap-2 text-sm font-medium hover:text-white transition">
+                <span>🚪</span> Sair da conta
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <header class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center shrink-0 z-10 shadow-sm">
+            <h2 class="font-bold text-slate-800 text-xl">Simulador</h2>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3 cursor-pointer">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-bold text-slate-800 leading-tight">Aria R.</p>
+                        <p class="text-xs text-slate-500">Freelancer</p>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Aria+R&background=4f46e5&color=fff" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-indigo-100">
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-8 flex items-center justify-center bg-slate-50">
+            
+            <div class="max-w-lg w-full glass-card rounded-3xl p-8 sm:p-10">
+                <div class="mb-8 text-center">
+                    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Meses de Tranquilidade 🏖️</h1>
+                    <p class="text-slate-500 mt-2">Simule quanto tempo seu negócio sobrevive sem novos clientes.</p>
+                </div>
+        
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Qual seu custo de vida por mês? (R$)</label>
+                        <input type="number" id="custos" value="5000" class="w-full px-5 py-3 border border-slate-300 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-600 outline-none transition text-lg" oninput="calcularTranquilidade()">
+                    </div>
+        
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Dinheiro Guardado Hoje (R$)</label>
+                        <input type="number" id="guardado" value="10000" class="w-full px-5 py-3 border border-slate-300 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-600 outline-none transition text-lg" oninput="calcularTranquilidade()">
+                    </div>
+        
+                    <div class="pt-6 border-t border-slate-100">
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="block text-sm font-bold text-slate-700">Sua Meta de Tempo</label>
+                            <span id="meta-valor" class="text-indigo-600 font-extrabold bg-indigo-50 px-3 py-1 rounded-lg">12 Meses</span>
+                        </div>
+                        <input type="range" id="meta-meses" min="1" max="12" value="12" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="calcularTranquilidade()">
+                    </div>
+        
+                    <div class="bg-indigo-900 rounded-2xl p-6 mt-8 shadow-xl relative overflow-hidden text-white">
+                        <div class="absolute right-0 top-0 opacity-10 text-9xl -mt-4 -mr-4">🛡️</div>
+                        <div class="relative z-10">
+                            
+                            <div class="flex justify-between items-end mb-4 border-b border-indigo-700/50 pb-4">
+                                <div>
+                                    <p class="text-xs text-indigo-300 font-bold uppercase tracking-widest mb-1">Você Possui</p>
+                                    <p class="text-4xl font-extrabold"><span id="meses-atuais">2.0</span> <span class="text-xl font-medium opacity-80">meses</span></p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-indigo-300 font-bold uppercase tracking-widest mb-1">Sua Meta</p>
+                                    <p class="text-2xl font-bold"><span id="meta-display">12</span> <span class="text-lg font-medium opacity-80">meses</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between text-sm mt-3 font-medium text-indigo-200">
+                                <p>Guardado: R$ <span id="valor-guardado-display">10.000,00</span></p>
+                                <p>Total: R$ <span id="valor-meta">60.000,00</span></p>
+                            </div>
+                            
+                            <div class="w-full bg-black/30 rounded-full h-3 mt-3 overflow-hidden p-0.5">
+                                <div id="barra-progresso" class="bg-emerald-400 h-2 rounded-full transition-all duration-700 ease-out shadow-[0_0_8px_rgba(52,211,153,0.8)]" style="width: 16%"></div>
+                            </div>
+                            
+                            <p class="text-sm text-indigo-100 mt-4 text-center bg-white/10 p-3 rounded-xl backdrop-blur-sm leading-relaxed" id="mensagem-dica">
+                                ...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function calcularTranquilidade() {
+            const custos = parseFloat(document.getElementById('custos').value) || 0;
+            const guardado = parseFloat(document.getElementById('guardado').value) || 0;
+            const metaMeses = parseInt(document.getElementById('meta-meses').value) || 1;
+
+            document.getElementById('meta-valor').innerText = metaMeses + (metaMeses === 1 ? ' Mês' : ' Meses');
+
+            if (custos <= 0) {
+                document.getElementById('meses-atuais').innerText = "0.0";
+                return;
+            }
+
+            const mesesAtuais = (guardado / custos).toFixed(1);
+            const valorMeta = custos * metaMeses;
+            const porcentagem = Math.min((guardado / valorMeta) * 100, 100);
+            const falta = Math.max(valorMeta - guardado, 0);
+
+            document.getElementById('meses-atuais').innerText = mesesAtuais;
+            document.getElementById('meta-display').innerText = metaMeses;
+            document.getElementById('valor-guardado-display').innerText = guardado.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            document.getElementById('valor-meta').innerText = valorMeta.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            document.getElementById('barra-progresso').style.width = porcentagem + '%';
+
+            const mensagem = document.getElementById('mensagem-dica');
+            const faltaStr = falta.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            const barra = document.getElementById('barra-progresso');
+
+            if (guardado >= valorMeta) {
+                mensagem.innerHTML = "🎉 <strong>Incrível!</strong> Você atingiu ou ultrapassou sua meta de tranquilidade!";
+                barra.style.backgroundColor = '#34d399';
+            } else if (falta <= 1000) {
+                mensagem.innerHTML = `Faltam só <strong>R$ ${faltaStr}</strong>! Um projetinho extra ou freela de fim de semana já garante essa meta.`;
+                barra.style.backgroundColor = '#60a5fa';
+            } else if (falta <= 5000) {
+                mensagem.innerHTML = `Faltam <strong>R$ ${faltaStr}</strong>. Guardando uma fatia dos próximos fechamentos, você bate essa meta em breve.`;
+                barra.style.backgroundColor = '#818cf8';
+            } else {
+                mensagem.innerHTML = `Faltam <strong>R$ ${faltaStr}</strong>. Esta é uma maratona, não uma corrida. Separe 10% de todo novo cliente e você construirá esse império aos poucos!`;
+                barra.style.backgroundColor = '#a78bfa';
+            }
+        }
+        
+        calcularTranquilidade();
+    </script>
+</body>
+</html>
